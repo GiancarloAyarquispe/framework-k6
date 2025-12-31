@@ -1,0 +1,13 @@
+name: Performance Quality Gate
+
+on: [pull_request]
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Run k6 Performance Test
+        run: |
+          docker run --rm grafana/k6 run k6/scripts/web-load.js
